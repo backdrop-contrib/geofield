@@ -431,3 +431,40 @@ class GeofieldFormatterTestCase extends GeofieldBaseTestCase {
     // @TODO: Actually test output... :-/
   }
 }
+
+/**
+ * Tests the Views style of the Geofield Map submodule.
+ */
+class GeofieldMapViewsTestCase extends BackdropWebTestCase {
+  protected $profile = 'testing';
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp() {
+    parent::setUp(array('geofield', 'geofield_map', 'views_ui'));
+
+    $this->backdropLogin($this->backdropCreateUser(array('administer views')));
+  }
+
+  /**
+   * Test that the theme information in Views UI reports no missing template.
+   */
+  protected function testGeofieldMapThemeInformation() {
+    $view = views_new_view();
+    $view->name = 'geofield_map_test';
+    $view->human_name = 'Geofield map test';
+    $view->base_table = 'node';
+    $handler = $view->new_display('default', 'Default', 'default');
+    $handler->display->display_options['style_plugin'] = 'geofield_map_map';
+    $view->save();
+
+    $this->backdropGet('admin/structure/views/nojs/display/geofield_map_test/default/analyze-theme');
+    $this->assertNoText('File not found', 'All templates of the view exist.');
+
+    // This page prints the template file of the style. A missing file would
+    // cause a PHP warning.
+    $this->clickLink('Style output');
+    $this->assertText('Theme developer information (style)', 'Theme information of the style is displayed.');
+  }
+}
