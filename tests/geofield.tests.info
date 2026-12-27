@@ -16,6 +16,12 @@ description = Test the various display formatters of geofields.
 group = Geofield
 file = geofield.test
 
+[GeofieldMapViewsTestCase]
+name = Geofield Map Views style
+description = Test the Views style of Geofield Map.
+group = Geofield
+file = geofield.test
+
 ;[GeofieldOpenlayersTestCase]
 ;name = Geofield/Openlayers
 ;description = Integration tests for Openlayers
